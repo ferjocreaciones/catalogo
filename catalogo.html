@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferjo Creaciones MX | Llaveros Jersey Premium y Tarros Deportivos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05080d;
+      --surface: #0e1520;
+      --card: #121b29;
+      --accent: #22c55e;
+      --accent-dark: #052e16;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Franjas laterales fotográficas de estadio sin repetición */
+    .side-rail {
+      position: fixed;
+      top: 68px;
+      bottom: 0;
+      width: clamp(160px, 18vw, 320px);
+      pointer-events: none;
+      z-index: 5;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.72;
+    }
+
+    .side-rail.left {
+      left: 0;
+      background-image:
+        linear-gradient(90deg, rgba(5, 8, 13, 0.18) 0%, rgba(5, 8, 13, 0.92) 100%),
+        url('./assets/estadio-izq.jpg');
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .side-rail.right {
+      right: 0;
+      background-image:
+        linear-gradient(270deg, rgba(5, 8, 13, 0.18) 0%, rgba(5, 8, 13, 0.92) 100%),
+        url('./assets/estadio-der.jpg');
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Contenedor central limpio sobre el fondo negro */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.92);
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Encabezado adaptable */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(7, 11, 16, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .cta-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .cta-btn.secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .cta-btn.whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Sección 1: Hero */
+    .hero {
+      position: relative;
+      min-height: clamp(420px, 72vh, 760px);
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem 1.25rem;
+      background:
+        linear-gradient(180deg, rgba(7,11,16,0.28) 0%, rgba(7,11,16,0.48) 60%, var(--bg) 100%),
+        url('./assets/encabezado.jpeg') center / cover no-repeat;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .hero-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4.5vw, 3.3rem);
+      line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Contenedores y encabezados de sección */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    /* Cuadrículas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-tarros {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.hidden { display: none; }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #1e293b;
+    }
+
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .card-title { font-weight: 700; font-size: 1.03rem; }
+    .card-meta { color: var(--muted); font-size: 0.86rem; }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .market-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.62rem 0.9rem;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .market-pill:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Sección 3: Personalizados */
+    .campaign-banner {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .campaign-banner img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .actions-row {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2.5rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .footer-title {
+      font-family: 'Chakra Petch', sans-serif;
+      color: var(--text);
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-list a {
+      color: #86efac;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .footer-list a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 1.75rem auto 0;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 1460px) {
+      .side-rail { display: none; }
+      .page-shell { max-width: 100%; border-left: none; border-right: none; box-shadow: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { min-height: 360px; padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="side-rail left" aria-hidden="true"></aside>
+  <aside class="side-rail right" aria-hidden="true"></aside>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio">
+        <img src="./assets/logo-ferjo-creaciones.png" alt="Logo Ferjo Creaciones MX" />
+        <span>Ferjo Creaciones MX</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#llaveros">Llaveros</a>
+        <a href="#tarros">Tarros</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="cta-btn whatsapp" href="https://wa.me/523333635570?text=Hola%20Ferjo%20Creaciones%20MX%2C%20me%20interesa%20un%20pedido" target="_blank" rel="noopener noreferrer">
+        WhatsApp 33 3363 5570
+      </a>
+    </header>
+
+    <section id="inicio" class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-title">Llaveros Jersey Premium</h1>
+        </div>
+        <div class="hero-actions">
+          <a class="cta-btn" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">
+            ¿Ya tienes el tuyo?
+          </a>
+          <a class="cta-btn secondary" href="#tarros">Ver Tarros</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 1: Llaveros Jersey -->
+    <section id="llaveros" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo de Llaveros Jersey</h2>
+          <p>Diseños detallados de clubes y selecciones · Enlace directo a Facebook Marketplace</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar llaveros">
+        <button class="filter-btn active" data-filter="all">Todos (9)</button>
+        <button class="filter-btn" data-filter="liga-mx">Liga MX</button>
+        <button class="filter-btn" data-filter="internacional">Clubes y Selección</button>
+      </div>
+
+      <div class="grid" id="llaveros-grid">
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.49.10 AM.jpeg" alt="Llavero Jersey Atlas" />
+          <div class="card-body">
+            <div class="card-title">Atlas</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="internacional">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 11.57.02 AM.jpeg" alt="Llavero Jersey PSG" />
+          <div class="card-body">
+            <div class="card-title">PSG</div>
+            <div class="card-meta">Llavero Jersey 3D · Internacional</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.44.17 AM (2).jpeg" alt="Llavero Jersey Cruz Azul" />
+          <div class="card-body">
+            <div class="card-title">Cruz Azul</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.44.17 AM (1).jpeg" alt="Llavero Jersey Chivas" />
+          <div class="card-body">
+            <div class="card-title">Chivas</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.49.11 AM (3).jpeg" alt="Llavero Jersey América" />
+          <div class="card-body">
+            <div class="card-title">América</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="internacional">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 11.57.02 AM (1).jpeg" alt="Llavero Jersey Real Madrid" />
+          <div class="card-body">
+            <div class="card-title">Real Madrid</div>
+            <div class="card-meta">Llavero Jersey 3D · Internacional</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="internacional">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.44.17 AM.jpeg" alt="Llavero Jersey Argentina #7" />
+          <div class="card-body">
+            <div class="card-title">Argentina #7</div>
+            <div class="card-meta">Llavero Jersey 3D · Selección</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.49.11 AM (1).jpeg" alt="Llavero Jersey Pumas" />
+          <div class="card-body">
+            <div class="card-title">Pumas</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="liga-mx">
+          <img src="./assets/WhatsApp Image 2026-12-20 at 10.49.11 AM (2).jpeg" alt="Llavero Jersey Monterrey" />
+          <div class="card-body">
+            <div class="card-title">Monterrey</div>
+            <div class="card-meta">Llavero Jersey 3D · Liga MX</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Pedir en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 2: Tarros Deportivos -->
+    <section id="tarros" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Tarros Deportivos</h2>
+          <p>Interior metálico · Relieve 3D · Personalizables por nombre, número y escudo</p>
+        </div>
+      </div>
+
+      <div class="grid-tarros">
+        <article class="card">
+          <img src="./assets/tarrosca1.jpeg" alt="Tarros Cruz Azul porta vasos 500ml" />
+          <div class="card-body">
+            <div class="card-title">Tarro Cruz Azul</div>
+            <div class="card-meta">Edición bebida deportiva · Interior metálico 500 ml</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/191QhL6BLY/" target="_blank" rel="noopener noreferrer">Ver en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="./assets/tarros2.jpeg" alt="Tarros Chivas estudio con bases y relieves" />
+          <div class="card-body">
+            <div class="card-title">Tarro Chivas</div>
+            <div class="card-meta">Interior metálico · Escudo y base en relieve</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/14y2D71Byv3/" target="_blank" rel="noopener noreferrer">Ver en Marketplace →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="./assets/tarros3.jpeg" alt="Tarros Selección Mexicana, Boca Juniors y Real Madrid" />
+          <div class="card-body">
+            <div class="card-title">Selección Mexicana y Real Madrid</div>
+            <div class="card-meta">Incluye vista de Boca Juniors · Bases y relieves 3D</div>
+            <div class="card-actions">
+              <a class="market-pill" href="https://www.facebook.com/share/19z2jwqsmd/" target="_blank" rel="noopener noreferrer">Selección Mexicana →</a>
+              <a class="market-pill" href="https://www.facebook.com/share/1DqP4r8oDj/" target="_blank" rel="noopener noreferrer">Real Madrid →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 3: 100% Personalizados -->
+    <section id="personalizados" class="container">
+      <div class="section-head">
+        <div>
+          <h2>100% Personalizados</h2>
+          <p>Productos deportivos para fiestas, eventos y reconocimientos · Mayoreo y menudeo</p>
+        </div>
+      </div>
+
+      <figure class="campaign-banner">
+        <img src="./assets/articulos1.jpeg" alt="Productos deportivos 100% personalizados Ferjo Creaciones MX" />
+      </figure>
+
+      <div class="actions-row">
+        <a class="cta-btn" href="https://www.facebook.com/share/1EhfR6zRqk/" target="_blank" rel="noopener noreferrer">
+          Estuches en Marketplace
+        </a>
+        <a class="cta-btn secondary" href="https://www.facebook.com/share/1HaznH49zN/" target="_blank" rel="noopener noreferrer">
+          Organizador de Cable Cruz Azul
+        </a>
+        <a class="cta-btn whatsapp" href="https://wa.me/523333635570?text=Hola%20Ferjo%20Creaciones%20MX%2C%20quiero%20cotizar%20productos%20personalizados" target="_blank" rel="noopener noreferrer">
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <footer id="contacto">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Ferjo Creaciones MX</div>
+          <p>Productos deportivos en impresión 3D: llaveros jersey, tarros, estuches y organizadores personalizados.</p>
+        </div>
+        <div>
+          <div class="footer-title">Contacto directo</div>
+          <ul class="footer-list">
+            <li>WhatsApp: <a href="https://wa.me/523333635570" target="_blank" rel="noopener noreferrer">33 3363 5570</a></li>
+            <li>Correo: <a href="mailto:ferjocreaciones@gmail.com">ferjocreaciones@gmail.com</a></li>
+            <li>Catálogo: <a href="https://ferjocreaciones.github.io/catalogo/catalogo.html">ferjocreaciones.github.io/catalogo/catalogo.html</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Publicaciones en Marketplace</div>
+          <ul class="footer-list">
+            <li><a href="https://www.facebook.com/share/1CfN4tYS54/" target="_blank" rel="noopener noreferrer">Llaveros Jersey</a></li>
+            <li><a href="https://www.facebook.com/share/191QhL6BLY/" target="_blank" rel="noopener noreferrer">Tarro Cruz Azul</a></li>
+            <li><a href="https://www.facebook.com/share/14y2D71Byv3/" target="_blank" rel="noopener noreferrer">Tarro Chivas</a></li>
+            <li><a href="https://www.facebook.com/share/19z2jwqsmd/" target="_blank" rel="noopener noreferrer">Tarro Selección Mexicana</a></li>
+            <li><a href="https://www.facebook.com/share/1DqP4r8oDj/" target="_blank" rel="noopener noreferrer">Tarro Real Madrid</a></li>
+            <li><a href="https://www.facebook.com/share/1EhfR6zRqk/" target="_blank" rel="noopener noreferrer">Estuches</a></li>
+            <li><a href="https://www.facebook.com/share/1HaznH49zN/" target="_blank" rel="noopener noreferrer">Organizador de Cable Cruz Azul</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Ferjo Creaciones MX</span>
+        <span>https://ferjocreaciones.github.io/catalogo/catalogo.html</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#llaveros-grid .card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
